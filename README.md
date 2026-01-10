@@ -1,4 +1,17 @@
-# Clear_Note
+# Clear Note
+
+
+
+### Core
+ClearNote investigates how firmware architecture and hardware design choices affect responsiveness and power efficiency in a low-power E-Ink embedded system.
+
+ 
+
+
+
+
+
+
 
 ### Your productivity monster
 I have ran into problems of always wanting to learn or write down quick notes, yet I have found it very inconvient to carry my own pen and paper to write things down. And every time I would write something in my phone I would get distracted and forget what I was trying to write down in the first place. Which led me to want to build my own device that would solve the distraction aspects of phones by being very minamalistic while also being convienet like a pen and paper. Which led me to design Clear note.
