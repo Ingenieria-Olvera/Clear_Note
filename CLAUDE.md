@@ -24,6 +24,14 @@ a deliberately isolated teaching example, not wired into the real build, not cop
 targets a chip the user doesn't own). This was a one-off teaching aid, **not a new default** —
 don't treat it as precedent for writing more real-looking code elsewhere.
 
+**Sanctioned annotation mode (2026-07-14 evening, user-invited):** user explicitly asked for
+`// MENTOR NOTE [M#]` comments added directly into real files, cross-referenced from vault doc
+`Mentor Review 7_14_26.md`. Comments only, zero functional code — this remains the ceiling.
+M1–M13 placed across eink.h, IO_Expander.h, codac.h, sd_card.h, initialize.cpp,
+Hardware_Designator.h. User may delete them as they fix things; don't re-add stale ones.
+Note: user planted a deliberate trap (designator include in IO_Expander.h, "ADDING THIS HERE TO
+SEE IF YOU FLAG IT") — they test the mentor; stay sharp.
+
 ## User profile
 
 EE/Mechatronics student, PCB-savvy (Altium, rigid-flex, DRC/DFM, power design) but this is their
@@ -46,8 +54,13 @@ a concept in their own words.
   on 2026-07-14: after cloning `esp-adf` (recursive submodules, ~31k files) some paths hit 280
   chars, past Windows' 260 `MAX_PATH`; OneDrive real-time sync also fought the build (file locks,
   re-uploads mid-compile). Vault (`Clear Note/`) is now docs-only; buildable project lives outside it.
-- No git repo on `CN_CODE_REAL` yet — deliberately deferred until there's a working boot sequence
-  worth committing. Not an urgent blocker.
+- **Git repo now EXISTS on `CN_CODE_REAL`** (2026-07-14 evening, user-initiated): branch
+  `firmware`, one commit, 37 files tracked, `esp-adf/` + `build/` correctly gitignored. Push to
+  GitHub failed only because remote URL has a typo — `Ingeneria-Olvera` should be
+  `Ingenieria-Olvera` (repo: https://github.com/Ingenieria-Olvera/Clear_Note, old schematics/code
+  live on its `main`; new work pushes to `firmware` branch so histories never collide). Fix is
+  `git remote set-url` — commands in vault `Mentor Review 7_14_26.md` §6. Note `.gitignore` also
+  ignores `sdkconfig` (decide later whether to commit it or a `sdkconfig.defaults`).
 
 ## Hardware pin map — CURRENT `main/Hardware/Hardware_Designator.h` (verified live 2026-07-14)
 
@@ -74,8 +87,8 @@ a concept in their own words.
 | E-Ink | EINK_SDA | 39 | actually SPI data-in, not I2C |
 | Amp/Codec | AMP_MCLK | 15 | |
 | Amp/Codec | AMP_I2S_SCLK | 16 | |
-| Amp/Codec | AMP_SCL | 21 | **stale duplicate of AMP_CTRL_CLK, slated for deletion, still present** |
-| Amp/Codec | AMP_SDA | 24 | **stale duplicate of AMP_CTRL_DATA, slated for deletion, still present** |
+| Amp/Codec | AMP_SCL | 21 | ~~stale duplicate~~ — commented out by user 2026-07-14, resolved |
+| Amp/Codec | AMP_SDA | 24 | ~~stale duplicate~~ — commented out by user 2026-07-14, resolved |
 | Amp/Codec | HP_CHECK | 17 | |
 | Amp/Codec | AMP_CTRL_DATA | 8 | real I2C data pin for amp/codec — **collides with IO_SDA(8)**, confirm shared-bus intent |
 | Amp/Codec | AMP_CTRL_CLK | 9 | real I2C clk pin for amp/codec — **collides with IO_SCL(9)**, confirm shared-bus intent (expected: same bus) |
@@ -136,44 +149,54 @@ examples: `CODE Docs/Embedded Architecture - Old vs ESP-IDF.md` in the vault. Wo
 example of this pattern: `imitation/` (fake SSD1306 OLED driver, isolated, not built by the real
 project — see its README for why it's structured that way).
 
-## Current build wiring — verify before assuming code is live
+## Current build wiring — verify before assuming code is live (updated 2026-07-14 evening)
 
-- `main/CMakeLists.txt` SRCS only lists `main.c` (currently a stub `app_main` with empty body).
-- `main/Initilization/{eink_init.cpp, initialize.cpp, sd.cpp}` exist but are **not referenced** by
-  `main/CMakeLists.txt` SRCS — confirm wiring status before assuming they compile into the build.
-- `components/eink/eink.c` is currently **empty** (0 bytes). `components/eink/include/eink.h` has
-  scaffolding only (includes + a broken `extern "C"` guard, no declarations yet) — see "Known bugs"
-  below. `main/Initilization/eink_init.cpp` has a typo include (`<einkk.h>`) and no real content yet.
-- `imitation/` is fully isolated (own `components/oled/`, own `main/imitation_main.c`), not
-  referenced by the top-level `CMakeLists.txt` — will not build with the real project.
+- **User restructured components 2026-07-14 evening**: now `components/{Codac, EInk, IO_Expander,
+  SD-Card, USB_C}`, each with `include/*.h` + `*.c` + `CMakeLists.txt`. Old `components/eink` is
+  gone (now `EInk`). Headers have real scaffolding (config structs, some declarations); all five
+  `.c` files are 0 bytes except eink.c (includes + TAG only).
+- **All five component `CMakeLists.txt` are 0 bytes** — nothing registers, so NOTHING the user
+  wrote is in the build yet. `main/CMakeLists.txt` SRCS still only `main.c` (empty `app_main`
+  stub). This is also why VS Code shows red everywhere (IntelliSense has no compile map). First
+  milestone agreed: fill EInk's CMakeLists (reference: `imitation/components/oled/CMakeLists.txt`),
+  fix syntax blockers, get `idf.py build` green.
+- `main/Initilization/{eink_init.cpp, initialize.cpp, sd.cpp}` still not referenced by SRCS.
+- `imitation/` still fully isolated, not built. `components/EInk/EINKREFERENCE.md` = pasted
+  Adafruit_EPD.cpp (Arduino C++) — agreed use: behavior reference (init sequences, busy-wait),
+  NOT structure reference.
 
-## Known bugs found in real (non-imitation) files (2026-07-14, not fixed — user's file, mentor rule)
+## Known bugs in real files (updated 2026-07-14 evening; user fixes them, mentor rule — inline
+`// MENTOR NOTE [M#]` comments mark each one in-file; full index in vault `Mentor Review 7_14_26.md`)
 
-- **`components/eink/include/eink.h` has a broken `extern "C"` guard**: the opening half is
-  correctly conditioned (`#ifdef __cplusplus` / `extern "C" {` / `#endif`), but the closing half
-  is not — there's an unconditional `}` with no matching `#ifdef __cplusplus`, plus a stray extra
-  `#endif` with nothing to close. Will brace-mismatch as soon as a plain `.c` translation unit
-  includes this header. Correct symmetric pattern lives in `imitation/components/oled/include/oled.h`
-  for reference.
-- **No BUSY pin in the pin map.** `Hardware_Designator.h`'s EINK group has `EINK_BS/DC/RST/CSB/SCL/
-  SDA` but no BUSY line. Most E-Ink controller ICs expose a BUSY output that must be polled (refreshes
-  take 1-15s) before the next command can be sent — needs checking against the actual controller
-  datasheet/PCB before `eink.c` can implement `eink_wait_busy()`.
-- **Language inconsistency**: `main.c`/`eink.c` are C, but `eink_init.cpp`/`initialize.cpp`/`sd.cpp`
-  are C++, which is exactly what makes the `extern "C"` bug above necessary in the first place.
-  Unresolved open question (not yet decided by user): unify on `.c` throughout `Initilization/` to
-  sidestep the C/C++ linkage boundary entirely, matching the driver-component idiom already used in
-  `eink.c`/`oled.c`.
+- ~~broken `extern "C"` guard in eink.h~~ — **FIXED BY USER 2026-07-14**, both halves correct.
+  But guard is **missing entirely** in codac.h / IO_Expander.h / sd_card.h [M8].
+- **Comma-in-signature** (won't compile): `amp_init(const amp_config_t, *config)` [M10] and
+  `IO_Expander_init(const IO_Expander_t, *config)` [M7]. eink_init's is correct — user knows the
+  right form.
+- **Driver headers include `main/Hardware/Hardware_Designator.h`**: eink.h [M1] (sincere) and
+  IO_Expander.h [M5] (deliberate trap, flagged). Path can't resolve from components anyway.
+- **`initialize.cpp` does `#include "E_INK/eink.c"`** [M12] — .c include, multiple-definition
+  landmine; also path is stale (components/EInk now).
+- **Fake/garbled types**: `i2c_host_device I2C_CON` in codac.h [M9]; `i2s_comm_mode_t
+  int_fast32_t;` (two types, no field name) in IO_Expander.h [M6]; `spi_bus_config_t spi_host`
+  in sd_card.h; half-finished `#include "driver/"` in sd_card.h [M11].
+- **Dimension contradiction**: eink.h says 416×240, initialize.cpp says 240×416 [M2];
+  `EINK_FRAMEBUFFER_SIZE` referenced but undefined.
+- `eink_init.cpp` still has `<einkk.h>` typo (double-k, and angle brackets should be quotes).
+- **No BUSY pin in the pin map** — though user added `pin_busy` to `eink_config_t` unprompted
+  (good sign); hardware-side question still open against EINK.pdf.
+- Language inconsistency (.c drivers vs .cpp Initilization) still unresolved.
+- "Codac" naming: chip is a "codec" — rename suggested [M10] before it spreads.
 
 ## Open TODOs
 
 - `BAT_VAL` still `= 46` in the live header — needs an actual ADC-capable pin (GPIO1 or GPIO5
   candidates). (`VOL_PIN` already fixed → `10`, 2026-07-14.)
-- `AMP_SCL`(21)/`AMP_SDA`(24) stale duplicate definitions — still present in the live file, slated
-  for deletion, not yet removed.
+- ~~`AMP_SCL`(21)/`AMP_SDA`(24) stale duplicates~~ — commented out by user 2026-07-14, done.
 - BUSY pin for E-Ink not in pin map — confirm against controller datasheet whether one exists/is
   wired, before writing `eink_wait_busy()`.
-- `eink.h`'s `extern "C"` guard is broken (brace mismatch on pure-C include) — see "Known bugs" above.
+- ~~`eink.h`'s `extern "C"` guard broken~~ — fixed by user 2026-07-14; guards still MISSING in
+  codac.h / IO_Expander.h / sd_card.h.
 - `.c` vs `.cpp` split in `Initilization/` unresolved — decide whether to unify on `.c`.
 - `EINK_BS`(4) role unconfirmed — likely a bus-select strap (SPI vs I2C mode) on the E-Ink
   controller, possibly hardwired on the PCB rather than a live GPIO (would free GPIO4 if so).
@@ -181,13 +204,22 @@ project — see its README for why it's structured that way).
 - `poppler-utils` installed 2026-07-14 (`winget install oschwartz10612.Poppler`) for PDF datasheet
   reading, but needs a fresh terminal/session to pick up PATH — re-verify `pdftoppm` works before
   assuming it's ready.
-- `TP_RX`(43)/`TP_TX`(44) purpose/type (analog vs digital) still unverified.
+- ~~`TP_RX`(43)/`TP_TX`(44) analog vs digital~~ — answered [M13]: GPIO43/44 are default UART0
+  TX/RX; test points are a digital serial-console tap.
 - `HALO_EFFECT`(18) self-flagged as placeholder in the header comment — real pin TBD.
 - EINK_SCL/EINK_SDA rename to EINK_SCLK/EINK_DIN — proposed, not yet done.
 - Adafruit product/SKU for at least one part still not identified (per prior mentorship notes).
 - SD_CMD/CLK/DATA0/DATA3 naming suggests SDMMC 1-bit/4-bit mode, not raw SPI mode — confirm which
   peripheral mode is actually intended before `sd.c`/`sd.cpp` init code is written for real.
-- No git repo yet on `CN_CODE_REAL` — deferred intentionally, not urgent.
+- Git: fix remote URL typo (`Ingeneria` → `Ingenieria`), commit today's work, first push to
+  `firmware` branch — commands in `Mentor Review 7_14_26.md` §6.
+- Fill component CMakeLists (EInk first) → `idf.py build` green is the agreed next milestone.
+- Decide I2C bus ownership (boot sequence makes the bus once, drivers get handle + address?) —
+  shapes both codec and IO-expander configs [M6]/[M9]. Also SDMMC vs SPI mode decision for SD [M11].
+- Open user questions answered in `Mentor Review 7_14_26.md` §5: power/button/halo component
+  grouping (one `power` component = subsystem, not per-pin; halo starts inside it), when to use
+  esp-adf (three tiers: IDF drivers always / middleware like esp_vfs_fat usually / ADF only for
+  Spoofy later), USB_C needs no driver for flash+console (native USB-Serial-JTAG on 19/20).
 
 ## Where things live
 
@@ -198,7 +230,11 @@ project — see its README for why it's structured that way).
   Mechatronics\Electrical Engineering\Clear Note\CODE Docs\` — `Library Sources 7_14_26.md`
   (where to find ESP-IDF components/libraries per peripheral), `Code Structure 7_14_26.md` (dated
   log of pin-audit findings), `Embedded Architecture - Old vs ESP-IDF.md` (living doc, old-vs-new
-  code patterns).
+  code patterns), `C Syntax Decoder 7_14_26.md` (plain-language C syntax reference keyed to the
+  imitation OLED — user's go-to when syntax won't stick; includes anti-copy-spiral exercise
+  ladder, rung 4 = user writes eink.h cold for review), `Mentor Review 7_14_26.md` (2026-07-14
+  end-of-day structural review; M1–M13 note index, CMake explanation, power/esp-adf/SD answers,
+  git fix).
 - Datasheets: vault `DS-Looky/Data Sheets/REAL/*.pdf` (WROOM-1, E-Ink, IO expander, codec, charger).
 - Claude persistent memory (mentorship continuity across sessions): `C:\Users\efren\.claude\
   projects\C--Users-efren-OneDrive-Desktop-Cross---Study-Mechatronics-Electrical-Engineering-Clear-

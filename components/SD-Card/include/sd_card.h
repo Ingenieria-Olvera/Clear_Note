@@ -4,6 +4,13 @@
 #include "driver/gpio.h"
 #include "driver/" //Honestly now that I am looking at this, I don't know how the information on the SD card is being sent
 // Like I don;t know if it is SPI or I2C
+// MENTOR NOTE [M11]: half-finished include (won't compile), but the QUESTION you wrote is
+// the right one, and you already found the answer's address — that sdmmc doc link below.
+// Your pin NAMES (CMD/CLK/DATA0/DATA3) are the tell: that's SDMMC wiring, the ESP32-S3's
+// dedicated SD peripheral (no module needed — the S3 speaks it natively). Same pins CAN
+// also run plain SPI mode (slower, simpler). Decide the mode first; it determines whether
+// this struct's first field is an SPI host or an SDMMC slot, and which driver header goes
+// up top. Not I2C, in any case.
 /*
 static const unsigned SD_CMD        = 11; // Command / Response
 static const unsigned SD_CLK        = 12; // Clock

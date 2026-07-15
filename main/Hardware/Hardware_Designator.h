@@ -64,5 +64,10 @@ static const unsigned USB_C_P       = 20;
 
 // RX and TX Test Points
 // Would these be analog? I think they would wouldn't they because we are simply reading the values of read and write to ensure things can boot up, they would be analog not sum else?
+// MENTOR NOTE [M13]: digital, and you already use them every day without knowing it —
+// GPIO43/44 are the S3's default UART0 TX/RX, the pins your boot logs and ESP_LOGI output
+// leave the chip through. Your test points are a serial console tap. Wire a USB-UART
+// adapter to them on the assembled board and you get logs even if USB is dead — that's
+// why you put them there, and it was a good instinct.
 static const unsigned TP_RX         = 43;
 static const unsigned TP_TX         = 44; // I don't know what IO number this would be
