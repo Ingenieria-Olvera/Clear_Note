@@ -1,0 +1,482 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "73d9ecfa-ef26-41c4-b1b9-5651dfc0fe09")
+	(paper "A")
+	(lib_symbols)
+	(bus
+		(pts
+			(xy 139.7 104.14) (xy 147.32 104.14)
+		)
+		(stroke
+			(width 0.508)
+			(type solid)
+			(color 173 188 231 1)
+		)
+		(uuid "751217a0-8ab2-4b72-a2e9-9ecf5b4c49eb")
+	)
+	(bus
+		(pts
+			(xy 101.6 93.98) (xy 93.98 93.98)
+		)
+		(stroke
+			(width 0.508)
+			(type solid)
+			(color 173 188 231 1)
+		)
+		(uuid "a05a965b-2b6e-4299-9ac0-a579b3cc3ea6")
+	)
+	(bus
+		(pts
+			(xy 139.7 93.98) (xy 147.32 93.98)
+		)
+		(stroke
+			(width 0.508)
+			(type solid)
+			(color 173 188 231 1)
+		)
+		(uuid "a48beafa-dfff-4b6c-a6f0-f4a987bff8b3")
+	)
+	(bus
+		(pts
+			(xy 93.98 111.76) (xy 101.6 111.76)
+		)
+		(stroke
+			(width 0.508)
+			(type solid)
+			(color 173 188 231 1)
+		)
+		(uuid "cfafe40c-526c-441c-a69d-1655d84e197d")
+	)
+	(bus
+		(pts
+			(xy 93.98 127) (xy 101.6 127)
+		)
+		(stroke
+			(width 0.508)
+			(type solid)
+			(color 173 188 231 1)
+		)
+		(uuid "d1b1fc26-d94c-463a-bc33-e407b08e8cdf")
+	)
+	(bus
+		(pts
+			(xy 139.7 121.92) (xy 147.32 121.92)
+		)
+		(stroke
+			(width 0.508)
+			(type solid)
+			(color 173 188 231 1)
+		)
+		(uuid "fb23dbe8-8bc1-459d-89e5-f1a6baae4579")
+	)
+	(sheet
+		(at 147.32 88.9)
+		(size 25.4 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 128 0 0 1)
+		)
+		(fill
+			(color 128 255 128 1)
+		)
+		(uuid "177253ba-b014-4234-a85f-bfc3e67bd48a")
+		(property "Sheetname" "U_Keys"
+			(at 147.32 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Keys.kicad_sch"
+			(at 147.32 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(pin "CONFG_BTNS{CONFIGS}" passive
+			(at 147.32 104.14 180)
+			(uuid "a7ccb73b-8799-4761-b7e5-e472221bfa96")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "KEYS{IO_Expand}" passive
+			(at 147.32 93.98 180)
+			(uuid "d016711a-47e2-4cbb-9645-8541541661f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "BETTER_CLEARNOTE"
+				(path "/5c3771cf-4a1b-4d4c-944f-e98472adecb8"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 147.32 119.38)
+		(size 25.4 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 128 0 0 1)
+		)
+		(fill
+			(color 128 255 128 1)
+		)
+		(uuid "2488350e-a768-4e2f-b2d5-f0c6efb376c7")
+		(property "Sheetname" "U_Power"
+			(at 147.32 116.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Power.kicad_sch"
+			(at 147.32 119.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(pin "POWER CONS{Power Connection Stuff}" passive
+			(at 147.32 121.92 180)
+			(uuid "5bf987a9-67ce-45c8-88a7-ac2036f23da2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "BETTER_CLEARNOTE"
+				(path "/5c3771cf-4a1b-4d4c-944f-e98472adecb8"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 101.6 88.9)
+		(size 38.1 43.18)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 128 0 0 1)
+		)
+		(fill
+			(color 128 255 128 1)
+		)
+		(uuid "7a00c75f-aa7a-46b8-b652-bc9dfa6fc78b")
+		(property "Sheetname" "U_MCU-Con"
+			(at 101.6 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "MCU-Con.kicad_sch"
+			(at 101.6 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(pin "E_INK_CONS{E_INK}" passive
+			(at 101.6 111.76 180)
+			(uuid "876da6ed-3c62-49e7-9b69-1dd0746dba93")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "POWER CONS{Power Connection Stuff}" passive
+			(at 139.7 121.92 0)
+			(uuid "0f0c670d-8579-4c91-961c-ab4135acb2c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SD Card CONS{SD CARD}" passive
+			(at 101.6 127 180)
+			(uuid "24615920-27fd-4fd1-ba72-d46ad3eaaef6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "KEYS{IO_Expand}" passive
+			(at 139.7 93.98 0)
+			(uuid "7bb4e726-01d0-4237-a91e-6e7d7454f80c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "Audio Cons{Audio}" passive
+			(at 101.6 93.98 180)
+			(uuid "a77f14f9-9c1b-4e77-b911-67e5747370b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CONFG_BTNS{CONFIGS}" passive
+			(at 139.7 104.14 0)
+			(uuid "3edf9ecd-2921-4432-b813-3c9044b05490")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "BETTER_CLEARNOTE"
+				(path "/5c3771cf-4a1b-4d4c-944f-e98472adecb8"
+					(page "1")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 71.12 124.46)
+		(size 22.86 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 128 0 0 1)
+		)
+		(fill
+			(color 128 255 128 1)
+		)
+		(uuid "9080d43b-8101-4cd8-93ff-4d152f6bf01a")
+		(property "Sheetname" "U_SD-Card"
+			(at 71.12 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "SD-Card.kicad_sch"
+			(at 71.12 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(pin "SD Card CONS{SD CARD}" passive
+			(at 93.98 127 0)
+			(uuid "013f459a-39db-4ac6-b0b7-2e1c7b463f35")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "BETTER_CLEARNOTE"
+				(path "/5c3771cf-4a1b-4d4c-944f-e98472adecb8"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 73.66 91.44)
+		(size 20.32 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 128 0 0 1)
+		)
+		(fill
+			(color 128 255 128 1)
+		)
+		(uuid "c9978080-1dea-45f0-ba74-47cc943ba2e4")
+		(property "Sheetname" "U_Audio"
+			(at 73.66 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Audio.kicad_sch"
+			(at 73.66 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(pin "Audio Cons{Audio}" passive
+			(at 93.98 93.98 0)
+			(uuid "e92d4f9b-0436-4328-a566-a1f0b2e96521")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "BETTER_CLEARNOTE"
+				(path "/5c3771cf-4a1b-4d4c-944f-e98472adecb8"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 68.58 109.22)
+		(size 25.4 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0)
+			(type solid)
+			(color 128 0 0 1)
+		)
+		(fill
+			(color 128 255 128 1)
+		)
+		(uuid "cdb9fd74-1675-463f-8fae-df9bd229a710")
+		(property "Sheetname" "U_E-Ink"
+			(at 68.58 106.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "E-Ink.kicad_sch"
+			(at 68.58 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(pin "E_INK_CONS{E_INK}" passive
+			(at 93.98 111.76 0)
+			(uuid "06e27042-e992-418b-8e22-c61fce850f8e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "BETTER_CLEARNOTE"
+				(path "/5c3771cf-4a1b-4d4c-944f-e98472adecb8"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "4")
+		)
+	)
+	(embedded_fonts no)
+)
